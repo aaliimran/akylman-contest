@@ -50,6 +50,7 @@
       offset = st.now - Date.now();
       const firstLoad = !S;
       S = st;
+      if (S.key && TASKS && Object.keys(S.tasks || {}).some(id => !TASKS.some(t => t.id === id))) TASKS = null; // new task added: reload list
       if (S.key && !TASKS) {
         try { await decryptTasks(S.key); lastErr = ""; }
         catch (e) { lastErr = "Не удалось открыть задания в этом браузере (" + (e && e.message || e) + "). Открой сайт в свежем Google Chrome."; }
