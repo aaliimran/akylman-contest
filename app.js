@@ -230,7 +230,8 @@
     openId = id;
     const hints = store.get(hintsKey(), {});
     const files = t.files.map((f, i) => {
-      const shown = f.kind === "text" ? f.data : (f.show === "hex" ? b64hex(f.data) : f.data);
+      let shown = f.kind === "text" ? f.data : (f.show === "hex" ? b64hex(f.data) : f.data);
+      if (f.hideAfter && shown.indexOf(f.hideAfter) > 0) shown = shown.slice(0, shown.indexOf(f.hideAfter));
       const label = f.kind === "text" ? "текст" : (f.show === "hex" ? "hex" : "Base64");
       return `<div class="file"><div class="file-head"><b>${esc(f.name)}</b><div class="row" style="margin:0">
         <button class="btn" data-copy="${i}" type="button">Копировать ${label}</button>
