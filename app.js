@@ -51,9 +51,9 @@
       const firstLoad = !S;
       S = st;
       if (S.key && !TASKS) await decryptTasks(S.key);
-      if (firstLoad) { fillLogin(); if (!me || S.roster.indexOf(me) < 0) openLogin(); }
       announce(firstLoad);
       render();
+      if (firstLoad) { try { fillLogin(); if (!me || S.roster.indexOf(me) < 0) openLogin(); } catch (e) {} }
     } catch (e) {
       if (!S) $("#clockLabel").textContent = "Нет связи с сервером. Пробую снова…";
     }
@@ -200,6 +200,18 @@
     });
   }
 
+  // <dialog> fallback for old iOS / in-app browsers
+  const isOpen = d => d.hasAttribute("open");
+  function showDlg(d) {
+    if (typeof d.showModal === "function") { try { if (!d.open) d.showModal(); return; } catch (e) {} }
+    d.setAttribute("open", ""); d.classList.add("dlg-fb"); document.body.classList.add("dlg-on");
+  }
+  function hideDlg(d) {
+    if (typeof d.close === "function" && d.open) { try { d.close(); } catch (e) {} }
+    d.removeAttribute("open"); d.classList.remove("dlg-fb");
+    if (!document.querySelector("dialog[open]")) document.body.classList.remove("dlg-on");
+  }
+
   // ---------- task sheet ----------
   const sheet = $("#sheet");
   function hintsKey() { return "ctf_hints_" + me; }
@@ -231,11 +243,11 @@
     sheet.querySelectorAll("[data-dl]").forEach(b => b.onclick = () => dlFile(t.files[+b.dataset.dl]));
     sheet.querySelector("[data-close]").onclick = closeTask;
     const hb = sheet.querySelector("#hintBtn"); if (hb) hb.onclick = () => askHint(t, hb);
-    if (!sheet.open) sheet.showModal();
+    showDlg(sheet);
     refreshSheetMeta();
   }
   function refreshSheetMeta() {
-    const t = TASKS.find(x => x.id === openId); if (!t || !sheet.open) return;
+    const t = TASKS.find(x => x.id === openId); if (!t || !isOpen(sheet)) return;
     const ts = S.tasks[t.id] || { s: 0, v: t.base };
     $("#sheetMeta").textContent = `Сейчас стоит ${ts.v} очк. Решили: ${ts.s}.`;
     const fa = $("#flagArea");
@@ -250,7 +262,7 @@
       fa.querySelector("form").onsubmit = ev => { ev.preventDefault(); submitFlag(t, fa.querySelector("input"), fa.querySelector("button")); };
     }
   }
-  function closeTask() { openId = null; sheet.close(); }
+  function closeTask() { openId = null; hideDlg(sheet); }
   sheet.addEventListener("close", () => { openId = null; });
   sheet.addEventListener("click", e => { if (e.target === sheet) closeTask(); });
 
@@ -320,9 +332,9 @@
     sel.innerHTML = `<option value="">Выбери имя</option>` + S.roster.map(n => `<option${n === me ? " selected" : ""}>${esc(n)}</option>`).join("");
     $("#loginGo").disabled = !sel.value;
   }
-  function openLogin() { if (S) fillLogin(); if (!login.open) login.showModal(); }
+  function openLogin() { if (S) fillLogin(); showDlg(login); }
   $("#loginSelect").onchange = e => { $("#loginGo").disabled = !e.target.value; };
-  $("#loginGo").onclick = () => { me = $("#loginSelect").value; store.set("ctf_me", me); login.close(); render(); tick(); };
+  $("#loginGo").onclick = () => { me = $("#loginSelect").value; store.set("ctf_me", me); hideDlg(login); render(); tick(); };
   login.addEventListener("cancel", e => { if (!me) e.preventDefault(); });
   $("#meBtn").onclick = openLogin;
 
