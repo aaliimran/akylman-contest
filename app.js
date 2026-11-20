@@ -39,7 +39,7 @@
   }
 
   // ---------- polling ----------
-  let inflight = null;
+  let inflight = null, lastErr = "";
   function tick() {
     if (!inflight) inflight = doTick().finally(() => { inflight = null; });
     return inflight;
@@ -50,12 +50,16 @@
       offset = st.now - Date.now();
       const firstLoad = !S;
       S = st;
-      if (S.key && !TASKS) await decryptTasks(S.key);
+      if (S.key && !TASKS) {
+        try { await decryptTasks(S.key); lastErr = ""; }
+        catch (e) { lastErr = "Не удалось открыть задания в этом браузере (" + (e && e.message || e) + "). Открой сайт в свежем Google Chrome."; }
+      }
       announce(firstLoad);
       render();
       if (firstLoad) { try { fillLogin(); if (!me || S.roster.indexOf(me) < 0) openLogin(); } catch (e) {} }
     } catch (e) {
-      if (!S) $("#clockLabel").textContent = "Нет связи с сервером. Пробую снова…";
+      lastErr = "Нет связи с сервером (" + (e && e.message || e) + "). Проверь интернет; если не помогает, открой сайт в Google Chrome.";
+      if (!S) { $("#clockLabel").textContent = "Нет связи с сервером. Пробую снова…"; $("#tasksBox").innerHTML = `<div class="locked"><b>Нет связи</b>${esc(lastErr)}</div>`; }
     }
   }
   function schedule() {
@@ -125,6 +129,10 @@
 
   function renderTasks() {
     const box = $("#tasksBox");
+    if (S.phase !== "wait" && !TASKS && lastErr) {
+      box.innerHTML = `<div class="locked"><b>Задания не открылись</b>${esc(lastErr)}</div>`;
+      return;
+    }
     if (S.phase === "wait" || !TASKS) {
       box.innerHTML = `<div class="locked"><b>Задания пока закрыты</b>Они появятся здесь автоматически, как только тренер даст старт. Обновлять страницу не нужно.</div>`;
       return;
