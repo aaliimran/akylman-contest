@@ -119,7 +119,7 @@
       $("#myScore").textContent = myScore();
       $("#mySolved").textContent = mySolves().length;
     }
-    const hm = t => new Date(t).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    const hm = t => new Date(t).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bishkek" });
     const sub = { wait: "Задания откроются в момент старта. Пока выбери имя и прочитай правила.", live: "Контест идёт. Удачи!", over: "Время вышло. Смотри итоговое табло." };
     $("#heroSub").textContent = S.frozen ? `Табло заморожено в ${hm(S.freezeAt)}. Решай дальше: твои флаги засчитываются, итоги откроются на финише.` : sub[S.phase];
     $("#freezeNote").hidden = !S.frozen;
