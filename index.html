@@ -40,7 +40,7 @@
       <h1 class="hero-title">Контест Akylman</h1>
       <p class="hero-sub" id="heroSub">Три часа, 26 заданий: шифры, кодировки, Linux и forensics.</p>
       <div class="mystats" id="myStats" hidden>
-        <div><b id="myRank">–</b><span>место</span></div>
+        <div><b id="myRank">–</b><span id="myRankLabel">место</span></div>
         <div><b id="myScore">0</b><span>очков</span></div>
         <div><b id="mySolved">0</b><span>решено</span></div>
       </div>
@@ -58,6 +58,7 @@
   </section>
 
   <section id="tab-board" class="panel" hidden>
+    <p class="freeze-note" id="freezeNote" hidden></p>
     <figure class="chart-box">
       <figcaption>Гонка лидеров</figcaption>
       <svg id="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="График очков пяти лидеров"></svg>
@@ -79,6 +80,7 @@
       <li>Первый, кто решил задание, получает отметку first blood на табло.</li>
       <li>Подсказка стоит очков, цена написана на кнопке. Подсказку видишь только ты.</li>
       <li>При равных очках выше тот, кто набрал их раньше.</li>
+      <li>За 30 минут до конца табло замораживается: дальше ты видишь только свои решения, а итоги откроются на финише.</li>
       <li>Неверные флаги не штрафуются, но больше 10 неверных за минуту сервер не примет.</li>
     </ul>
     <h2>Честная игра</h2>

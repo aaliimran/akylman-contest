@@ -17,7 +17,7 @@
 
   // ---------- network ----------
   async function getState() {
-    const r = await fetch(API + "?t=" + Date.now(), { cache: "no-store" });
+    const r = await fetch(API + "?t=" + Date.now() + (me ? "&name=" + encodeURIComponent(me) : ""), { cache: "no-store" });
     const j = await r.json();
     if (j.error) throw new Error(j.error);
     return j;
@@ -83,7 +83,7 @@
       else { $("#clockTime").textContent = "скоро"; $("#clockLabel").textContent = "ждём сигнала тренера"; }
     } else if (S.phase === "live") {
       const total = S.end - S.start, left = S.end - now;
-      $("#clockTime").textContent = fmt(left); $("#clockLabel").textContent = "осталось";
+      $("#clockTime").textContent = fmt(left); $("#clockLabel").textContent = S.frozen ? "осталось · табло заморожено" : "осталось";
       prog.style.strokeDashoffset = L * (1 - Math.max(0, left) / total);
     } else {
       $("#clockTime").textContent = "финиш"; $("#clockLabel").textContent = "контест завершён";
@@ -93,7 +93,15 @@
 
   // ---------- render ----------
   function myEntry() { return S && S.board.find(b => b.n === me); }
-  function solvedSet() { const e = myEntry(); return new Set(e ? e.sv.map(x => x[0]) : []); }
+  function mySolves() { if (S && S.mine) return S.mine.sv; const e = myEntry(); return e ? e.sv : []; }
+  function myHints() { if (S && S.mine) return S.mine.h; const e = myEntry(); return e ? e.h.map(id => [id]) : []; }
+  function solvedSet() { return new Set(mySolves().map(x => x[0])); }
+  function myScore() {
+    let sc = 0;
+    mySolves().forEach(([id]) => { const t = S.tasks[id]; if (t) sc += t.v; });
+    myHints().forEach(([id]) => { const t = S.tasks[id]; if (t) sc -= t.hc; });
+    return sc;
+  }
 
   function render() {
     if (!S) return;
@@ -102,11 +110,15 @@
     $("#myStats").hidden = !e;
     if (e) {
       $("#myRank").textContent = e.sv.length ? S.board.indexOf(e) + 1 : "–";
-      $("#myScore").textContent = e.sc;
-      $("#mySolved").textContent = e.sv.length;
+      $("#myRankLabel").textContent = S.frozen ? "место (заморожено)" : "место";
+      $("#myScore").textContent = myScore();
+      $("#mySolved").textContent = mySolves().length;
     }
+    const hm = t => new Date(t).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
     const sub = { wait: "Задания откроются в момент старта. Пока выбери имя и прочитай правила.", live: "Контест идёт. Удачи!", over: "Время вышло. Смотри итоговое табло." };
-    $("#heroSub").textContent = sub[S.phase];
+    $("#heroSub").textContent = S.frozen ? `Табло заморожено в ${hm(S.freezeAt)}. Решай дальше: твои флаги засчитываются, итоги откроются на финише.` : sub[S.phase];
+    $("#freezeNote").hidden = !S.frozen;
+    if (S.frozen) $("#freezeNote").textContent = `Табло заморожено в ${hm(S.freezeAt)}: здесь видно положение на тот момент. Полные итоги появятся в ${hm(S.end)}.`;
     renderTasks(); renderBoard(); clock();
     if (openId && TASKS) refreshSheetMeta();
   }
@@ -310,7 +322,7 @@
   }
   function openLogin() { if (S) fillLogin(); if (!login.open) login.showModal(); }
   $("#loginSelect").onchange = e => { $("#loginGo").disabled = !e.target.value; };
-  $("#loginGo").onclick = () => { me = $("#loginSelect").value; store.set("ctf_me", me); login.close(); render(); };
+  $("#loginGo").onclick = () => { me = $("#loginSelect").value; store.set("ctf_me", me); login.close(); render(); tick(); };
   login.addEventListener("cancel", e => { if (!me) e.preventDefault(); });
   $("#meBtn").onclick = openLogin;
 
