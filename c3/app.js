@@ -3,7 +3,7 @@
   const API = window.CTF_API;
   const CONTEST = window.CTF_CONTEST || "c1";
   const CATS = [
-    { name: "Разведка", cls: "--c-crypto" }, { name: "Web", cls: "--c-web" }
+    { name: "Разведка", cls: "--c-crypto" }, { name: "Web", cls: "--c-web" }, { name: "Сложные", cls: "--c-for" }
   ];
   const catColor = c => { const x = CATS.find(k => k.name === c); return x ? `var(${x.cls})` : "var(--snow)"; };
   const $ = s => document.querySelector(s);
