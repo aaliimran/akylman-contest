@@ -3,7 +3,7 @@
   --felt:#E0384A; --sun:#C7D96B; --snow:#ECEFE4; --mute:#7C8468;
   --c-warm:#ECEFE4; --c-crypto:#C7D96B; --c-enc:#9FB3E8; --c-linux:#45C9B6; --c-for:#E0384A; --c-web:#6FD1E0;
   --ok:#8FD9A8;
-  --display:"Unbounded",system-ui,sans-serif; --body:"Golos Text",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --display:"Oswald",system-ui,sans-serif; --body:"Golos Text",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
   --shadow-sm:0 2px 10px rgba(0,0,0,.5);
   --shadow-md:0 12px 30px rgba(0,0,0,.6);
