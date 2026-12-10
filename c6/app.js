@@ -155,7 +155,7 @@
   }
   const short = n => { const p = n.split(" "); return p[0] + (p[1] ? " " + p[1][0] + "." : ""); };
 
-  const PALETTE = ["#F2B134", "#FF5C6F", "#45C9B6", "#A99CF5", "#EEF0F7"];
+  const PALETTE = ["#C7D96B", "#E0384A", "#45C9B6", "#9FB3E8", "#ECEFE4"];
   function renderBoard() {
     const ol = $("#board");
     const taskList = TASKS || [];
@@ -173,13 +173,13 @@
     const svg = $("#chart"), leg = $("#chartLegend");
     const W = 640, H = 240, P = 8;
     const top = S.board.filter(b => b.sv.length).slice(0, 5);
-    if (!S.start || !top.length) { svg.innerHTML = `<text x="320" y="125" text-anchor="middle" fill="#8C93B8" font-size="15">График появится после первых решений</text>`; leg.innerHTML = ""; return; }
+    if (!S.start || !top.length) { svg.innerHTML = `<text x="320" y="125" text-anchor="middle" fill="#7C8468" font-size="15">График появится после первых решений</text>`; leg.innerHTML = ""; return; }
     const t0 = S.start, t1 = Math.min(Date.now() + offset, S.end || Date.now());
     const maxScore = Math.max(...top.map(b => b.sc), 1);
     const X = t => P + (W - 2 * P) * Math.min(1, Math.max(0, (t - t0) / Math.max(1, t1 - t0)));
     const Y = v => H - P - (H - 2 * P) * Math.max(0, v) / maxScore;
     let grid = "";
-    for (let k = 1; k <= 3; k++) { const y = Y(maxScore * k / 4); grid += `<line x1="${P}" x2="${W - P}" y1="${y}" y2="${y}" stroke="#323D6E" stroke-width="1"/>`; }
+    for (let k = 1; k <= 3; k++) { const y = Y(maxScore * k / 4); grid += `<line x1="${P}" x2="${W - P}" y1="${y}" y2="${y}" stroke="#2A301C" stroke-width="1"/>`; }
     const lines = top.map((b, i) => {
       const pts = b.sv.slice().sort((a, c) => a[1] - c[1]);
       let acc = 0, d = `M${X(t0)},${Y(0)}`;
@@ -326,7 +326,7 @@
   function celebrate(blood) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const c = document.createElement("canvas"); c.className = "burst"; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
-    const g = c.getContext("2d"), cols = blood ? ["#D7263D", "#FF5C6F", "#F2B134"] : ["#F2B134", "#45C9B6", "#EEF0F7"];
+    const g = c.getContext("2d"), cols = blood ? ["#E0384A", "#FF6B7A", "#C7D96B"] : ["#C7D96B", "#45C9B6", "#ECEFE4"];
     const ps = Array.from({ length: 90 }, () => ({ x: innerWidth / 2, y: innerHeight * 0.45, vx: (Math.random() - .5) * 14, vy: -Math.random() * 13 - 3, r: 3 + Math.random() * 4, c: cols[Math.floor(Math.random() * 3)], a: 1 }));
     let f = 0;
     (function step() {
