@@ -24,26 +24,25 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;mix-
 #cityMap{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9}
 
 .fx-stamp{position:fixed;top:50%;left:50%;z-index:200;pointer-events:none;
-  transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(2.6);opacity:0;
+  transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.3);opacity:0;
   font:900 clamp(52px,13vw,150px) var(--display);letter-spacing:.02em;white-space:nowrap;
   text-shadow:0 0 30px currentColor,0 0 80px currentColor;
-  animation:stampIn 1.15s cubic-bezier(.2,1.4,.3,1) forwards}
+  animation:stampIn 1.4s cubic-bezier(.16,.8,.24,1) forwards}
 .fx-ok{color:var(--sun)}
 .fx-bad{color:var(--felt)}
 @keyframes stampIn{
-  0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(2.6)}
-  18%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(.92)}
-  28%{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.05)}
-  38%{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1)}
-  78%{opacity:1}
-  100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.08)}
+  0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.3)}
+  35%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1)}
+  75%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.03)}
 }
-.fx-shake{animation:fxShake .4s ease}
+.fx-shake{animation:fxShake .5s ease-out}
 @keyframes fxShake{
-  10%,90%{transform:translateX(-1px)}
-  20%,80%{transform:translateX(2px)}
-  30%,50%,70%{transform:translateX(-5px)}
-  40%,60%{transform:translateX(5px)}
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-2px)}
+  50%{transform:translateX(2px)}
+  75%{transform:translateX(-1px)}
+  100%{transform:translateX(0)}
 }
 .top,main{position:relative;z-index:1}
 a{color:var(--sun);text-decoration-thickness:1.5px;text-underline-offset:2px}
