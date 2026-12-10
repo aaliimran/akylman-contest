@@ -14,17 +14,17 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  let S = null, offset = 0, TASKS = null, me = store.get("ctf_me", ""), openId = null, seenEvents = null, decrypting = false;
+  let S = null, offset = 0, TASKS = null, me = store.get("ctf_me", ""), pin = store.get("ctf_pin", ""), openId = null, seenEvents = null, decrypting = false;
 
   // ---------- network ----------
   async function getState() {
-    const r = await fetch(API + "?t=" + Date.now() + "&ct=" + CONTEST + (me ? "&name=" + encodeURIComponent(me) : ""), { cache: "no-store" });
+    const r = await fetch(API + "?t=" + Date.now() + "&ct=" + CONTEST + (me ? "&name=" + encodeURIComponent(me) + "&pin=" + encodeURIComponent(pin) : ""), { cache: "no-store" });
     const j = await r.json();
     if (j.error) throw new Error(j.error);
     return j;
   }
   async function post(body) {
-    const r = await fetch(API, { method: "POST", body: JSON.stringify(Object.assign({ c: CONTEST }, body)) });
+    const r = await fetch(API, { method: "POST", body: JSON.stringify(Object.assign({ c: CONTEST, pin }, body)) });
     return r.json();
   }
 
@@ -341,11 +341,24 @@
   function fillLogin() {
     const sel = $("#loginSelect");
     sel.innerHTML = `<option value="">Выбери имя</option>` + S.roster.map(n => `<option${n === me ? " selected" : ""}>${esc(n)}</option>`).join("");
+    $("#loginPin").value = pin || "";
+    $("#loginMsg").textContent = ""; $("#loginMsg").className = "msg";
     $("#loginGo").disabled = !sel.value;
   }
   function openLogin() { if (S) fillLogin(); showDlg(login); }
-  $("#loginSelect").onchange = e => { $("#loginGo").disabled = !e.target.value; };
-  $("#loginGo").onclick = () => { me = $("#loginSelect").value; store.set("ctf_me", me); hideDlg(login); render(); tick(); };
+  const loginCanGo = () => $("#loginSelect").value && /^\d{4}$/.test($("#loginPin").value.trim());
+  $("#loginSelect").onchange = () => { $("#loginGo").disabled = !loginCanGo(); };
+  $("#loginPin").oninput = () => { $("#loginGo").disabled = !loginCanGo(); };
+  $("#loginGo").onclick = async () => {
+    const name = $("#loginSelect").value, p = $("#loginPin").value.trim();
+    const btn = $("#loginGo"); btn.disabled = true; const old = btn.textContent; btn.textContent = "Проверяю…";
+    try {
+      const r = await fetch(API, { method: "POST", body: JSON.stringify({ c: CONTEST, action: "login", name, pin: p }) }).then(x => x.json());
+      if (!r.ok) { $("#loginMsg").className = "msg bad"; $("#loginMsg").textContent = r.msg || "Не удалось войти."; btn.disabled = false; btn.textContent = old; return; }
+      me = name; pin = p; store.set("ctf_me", me); store.set("ctf_pin", pin);
+      btn.textContent = old; hideDlg(login); render(); tick();
+    } catch (e) { $("#loginMsg").className = "msg bad"; $("#loginMsg").textContent = "Нет связи с сервером."; btn.disabled = false; btn.textContent = old; }
+  };
   login.addEventListener("cancel", e => { if (!me) e.preventDefault(); });
   $("#meBtn").onclick = openLogin;
 

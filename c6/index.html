@@ -96,9 +96,11 @@
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
 <dialog class="sheet login" id="login" aria-labelledby="loginTitle">
   <h2 id="loginTitle">Кто играет?</h2>
-  <p>Выбери своё имя из списка. Решения засчитываются на это имя.</p>
+  <p>Выбери своё имя и введи свой PIN-код (его дал тренер). Решения засчитываются на это имя.</p>
   <select id="loginSelect"><option value="">Выбери имя</option></select>
-  <button class="btn primary" id="loginGo" type="button" disabled>Войти</button>
+  <input id="loginPin" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="PIN (4 цифры)" autocomplete="off" style="margin-top:10px">
+  <div class="msg" id="loginMsg"></div>
+  <button class="btn primary" id="loginGo" type="button" disabled style="margin-top:10px">Войти</button>
 </dialog>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
