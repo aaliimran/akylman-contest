@@ -302,9 +302,10 @@
       else if (r.correct) {
         msg.className = "msg good"; msg.textContent = r.first ? "Верно! И ты первый — first blood!" : "Верно! Флаг засчитан.";
         celebrate(r.first);
+        if (window.ctfFx) window.ctfFx.boom();
         toast(r.first ? `<b>First blood!</b> «${esc(t.title)}» — ты первый.` : `<b>+ «${esc(t.title)}»</b> решено.`, r.first ? "blood" : "good");
         await tick();
-      } else { msg.className = "msg bad"; msg.textContent = "Неверный флаг. Проверь, нет ли лишних пробелов."; input.select(); }
+      } else { msg.className = "msg bad"; msg.textContent = "Неверный флаг. Проверь, нет ли лишних пробелов."; input.select(); if (window.ctfFx) window.ctfFx.fail(); }
     } catch (e) { msg.className = "msg bad"; msg.textContent = "Нет связи с сервером. Попробуй ещё раз."; }
     btn.disabled = false;
   }

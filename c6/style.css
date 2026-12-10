@@ -26,7 +26,30 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
   mask-image:radial-gradient(1000px 650px at 78% 0%,#000 0%,transparent 72%)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;mix-blend-mode:overlay;
   background:repeating-linear-gradient(to bottom,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 2px,transparent 3px)}
-#matrixRain{position:fixed;inset:0;z-index:0;opacity:.15;pointer-events:none}
+#cityMap{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+.fx-stamp{position:fixed;top:50%;left:50%;z-index:200;pointer-events:none;
+  transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(2.6);opacity:0;
+  font:900 clamp(52px,13vw,150px) var(--display);letter-spacing:.02em;white-space:nowrap;
+  text-shadow:0 0 30px currentColor,0 0 80px currentColor;
+  animation:stampIn 1.15s cubic-bezier(.2,1.4,.3,1) forwards}
+.fx-ok{color:var(--sun)}
+.fx-bad{color:var(--felt)}
+@keyframes stampIn{
+  0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(2.6)}
+  18%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(.92)}
+  28%{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.05)}
+  38%{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1)}
+  78%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.08)}
+}
+.fx-shake{animation:fxShake .4s ease}
+@keyframes fxShake{
+  10%,90%{transform:translateX(-1px)}
+  20%,80%{transform:translateX(2px)}
+  30%,50%,70%{transform:translateX(-5px)}
+  40%,60%{transform:translateX(5px)}
+}
 .top,main{position:relative;z-index:1}
 a{color:var(--sun);text-decoration-thickness:1.5px;text-underline-offset:2px}
 code{font-family:var(--mono);font-size:.92em;background:var(--panel2);padding:.15em .45em;border-radius:3px;border:1px solid var(--line)}
@@ -38,9 +61,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
 ::-webkit-scrollbar-thumb:hover{background:var(--mute);background-clip:padding-box}
 
-.top{display:flex;align-items:center;justify-content:space-between;padding:16px 16px;max-width:1120px;margin:0 auto;
-  position:sticky;top:0;z-index:30;backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);
   background:linear-gradient(to bottom,rgba(10,12,9,.94),rgba(10,12,9,.74));border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;max-width:1120px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;font:700 15px var(--display);letter-spacing:.08em;text-transform:uppercase}
 .brand-mark{width:26px;height:26px;color:var(--sun);filter:drop-shadow(0 0 10px rgba(199,217,107,.4))}
 .sys-status{display:inline-flex;align-items:center;gap:6px;font:600 10px var(--mono);letter-spacing:.1em;
@@ -49,8 +72,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.3}}
 @media (max-width:560px){.sys-status{display:none}}
 .me{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:7px 16px;font-size:13px;font-weight:600;
-  letter-spacing:.04em;text-transform:uppercase;
+  letter-spacing:.04em;text-transform:uppercase;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none;
   transition:transform .18s var(--ease),border-color .18s var(--ease),background .18s var(--ease),box-shadow .18s var(--ease)}
+@media (max-width:480px){.me{font-size:11px;padding:6px 10px;max-width:42vw}}
 .me:hover{border-color:var(--sun);background:var(--panel2);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
 .me:active{transform:translateY(0)}
 
