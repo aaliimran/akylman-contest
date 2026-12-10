@@ -19,14 +19,9 @@ body{margin:0;background:var(--night);color:var(--snow);font:16px/1.55 var(--bod
     radial-gradient(900px 540px at -10% 108%,rgba(199,217,107,.04),transparent 62%),
     radial-gradient(1400px 900px at 50% 20%,rgba(0,0,0,0),var(--night2) 140%);
   background-attachment:fixed}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
-  background-image:repeating-linear-gradient(115deg,rgba(199,217,107,.05) 0 1px,transparent 1px 86px),
-                    repeating-linear-gradient(25deg,rgba(199,217,107,.035) 0 1px,transparent 1px 86px);
-  -webkit-mask-image:radial-gradient(1000px 650px at 78% 0%,#000 0%,transparent 72%);
-  mask-image:radial-gradient(1000px 650px at 78% 0%,#000 0%,transparent 72%)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;mix-blend-mode:overlay;
   background:repeating-linear-gradient(to bottom,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 2px,transparent 3px)}
-#cityMap{position:fixed;inset:0;z-index:0;pointer-events:none}
+#cityMap{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9}
 
 .fx-stamp{position:fixed;top:50%;left:50%;z-index:200;pointer-events:none;
   transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(2.6);opacity:0;
