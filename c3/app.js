@@ -13,7 +13,7 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  let S = null, offset = 0, TASKS = null, me = store.get("ctf_me", ""), openId = null, seenEvents = null, decrypting = false;
+  let S = null, offset = 0, TASKS = null, me = store.get("ctf_me_" + CONTEST, ""), openId = null, seenEvents = null, decrypting = false;
 
   // ---------- network ----------
   async function getState() {
@@ -223,7 +223,7 @@
 
   // ---------- task sheet ----------
   const sheet = $("#sheet");
-  function hintsKey() { return "ctf_hints_" + me; }
+  function hintsKey() { return "ctf_hints_" + CONTEST + "_" + me; }
 
   function openTask(id) {
     const t = TASKS.find(x => x.id === id); if (!t) return;
@@ -344,7 +344,7 @@
   }
   function openLogin() { if (S) fillLogin(); showDlg(login); }
   $("#loginSelect").onchange = e => { $("#loginGo").disabled = !e.target.value; };
-  $("#loginGo").onclick = () => { me = $("#loginSelect").value; store.set("ctf_me", me); hideDlg(login); render(); tick(); };
+  $("#loginGo").onclick = () => { me = $("#loginSelect").value; store.set("ctf_me_" + CONTEST, me); hideDlg(login); render(); tick(); };
   login.addEventListener("cancel", e => { if (!me) e.preventDefault(); });
   $("#meBtn").onclick = openLogin;
 

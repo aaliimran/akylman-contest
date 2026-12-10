@@ -14,7 +14,8 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  let S = null, offset = 0, TASKS = null, me = store.get("ctf_me", ""), pin = store.get("ctf_pin", ""), openId = null, seenEvents = null, decrypting = false;
+  const MEKEY = "ctf_me_" + CONTEST, PINKEY = "ctf_pin_" + CONTEST;
+  let S = null, offset = 0, TASKS = null, me = store.get(MEKEY, ""), pin = store.get(PINKEY, ""), openId = null, seenEvents = null, decrypting = false;
 
   // ---------- network ----------
   async function getState() {
@@ -224,7 +225,7 @@
 
   // ---------- task sheet ----------
   const sheet = $("#sheet");
-  function hintsKey() { return "ctf_hints_" + me; }
+  function hintsKey() { return "ctf_hints_" + CONTEST + "_" + me; }
 
   function openTask(id) {
     const t = TASKS.find(x => x.id === id); if (!t) return;
@@ -356,7 +357,7 @@
     try {
       const r = await fetch(API, { method: "POST", body: JSON.stringify({ c: CONTEST, action: "login", name, pin: p }) }).then(x => x.json());
       if (!r.ok) { $("#loginMsg").className = "msg bad"; $("#loginMsg").textContent = r.msg || "Не удалось войти."; btn.disabled = false; btn.textContent = old; return; }
-      me = name; pin = p; store.set("ctf_me", me); store.set("ctf_pin", pin);
+      me = name; pin = p; store.set(MEKEY, me); store.set(PINKEY, pin);
       btn.textContent = old; hideDlg(login); render(); tick();
     } catch (e) { $("#loginMsg").className = "msg bad"; $("#loginMsg").textContent = "Нет связи с сервером."; btn.disabled = false; btn.textContent = old; }
   };
